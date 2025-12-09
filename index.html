@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rememberance Day</title>
+
+    <!--link to a-frame library - CDN -->
+    <script src="//aframe.io/releases/1.1.0/aframe.min.js"></script>
+    <!--extras library-->
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+    <!--library for events setting on panels-->
+    <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+    <!--environment component-->
+    <script src="//unpkg.com/aframe-environment-component@1.0.0/dist/aframe-environment-component.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+
+     <a-entity environment="preset:forest;active:true;"></a-entity>
+      <!-- ------------------------------------------PRELOADING_FILESs-------------------------------------- -->
+      <!-- position= x, y, z  -->
+
+      <a-assets>
+        <!-- 3D models -->
+        <a-asset-item
+          id="ground"
+          src="Assets/3Dobjects/poppyground2.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="flag"
+          src="Assets/3Dobjects/canadaflag.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="cannon"
+          src="Assets/3Dobjects/cannon.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="guns"
+          src="Assets/3Dobjects/gunrack.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="vimyridge"
+          src="Assets/3Dobjects/vimyridge.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="cross"
+          src="Assets/3Dobjects/cross.gltf"
+        ></a-asset-item>
+
+        <!-- audio -->
+        <a-asset-item id="vimyridgeSound" src="Assets/music.mp3"></a-asset-item>
+
+
+
+
+        <!-- images -->
+       
+        <img id="canadaflagPoster" src="Assets/Posters/POSTER-01.jpg"></img> 
+        <img id="crossPoster" src="Assets/Posters/POSTER-02.jpg"></img> 
+        <img id="vimyridgePoster" src="Assets/Posters/POSTER-03.jpg"></img> 
+        <img id="gunsPoster" src="Assets/Posters/POSTER-04.jpg"></img> 
+        <img id="cannonPoster" src="Assets/Posters/POSTER-05.jpg"></img> 
+
+      </a-assets>
+
+      <!------------------------------------------- BUILDING THE SCENE -------------------------------------------->
+
+      <!-- ground -->
+      <a-entity
+        gltf-model="#ground"
+        scale="0.5 0.5 0.5"
+        position="0 0 0"
+        shodow="receive:true"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#ground"
+        scale="0.5 0.5 0.5"
+        position="0 0 0"
+        nav-mesh
+        visible="false"
+      ></a-entity>
+
+      <!-------------------------------- posters ------------------------------->
+
+      <a-box
+        id="posterFrame1"
+        height="1.5"
+        width="1"
+        position="0 -1- -4.2"
+        depth="0.01"
+        rotation="0 0 0"
+        material="src: #canadaflagPoster"
+        event-set__click="position: 0 -1- -4.2;"        
+
+
+      ></a-box>
+
+      <a-box
+        id="posterFrame2"
+        height="1.5"
+        width="1"
+        position="-2.82231 -0.72718 -4.99441"
+        depth="0.01"
+        rotation="-0.03265859432245692 16.357372093189873 0.004583662361046586"
+        material="src: #crossPoster"
+        event-set__click="position:-2.82231 -0.72718 -4.99441;"        
+      ></a-box>
+
+      <a-box
+        id="posterFrame3"
+        height="1.5"
+        width="1"
+        position="5.33566 -1.04688 -1.37505"
+        depth="0.01"
+        rotation="-0.03265859432245692 -41.120607998744056 0.004583662361046586"
+        material="src: #vimyridgePoster"
+        event-set__click="position:5.33566 -1.04688 -1.37505;"        
+      ></a-box>
+
+      <a-box
+        id="posterFrame4"
+        height="1.5"
+        width="1"
+        position="-5.27697 -0.99748 1.96727"
+        depth="0.01"
+        rotation="-0.03265859432245692 95.89938391781666 0.004583662361046586"
+        material="src: #gunsPoster"
+        event-set__click="position:-5.27697 -0.99748 1.96727;"        
+      ></a-box>
+
+        <a-box
+        id="posterFrame5"
+        height="1.5"
+        width="1"
+        position="-5.78703 -0.8012 -3.50389"
+        depth="0.01"
+        rotation="-0.03265859432245692 47.52054657035534 0.004583662361046586"
+        material="src: #cannonPoster"
+        event-set__click="position:-5.78703 -0.8012 -3.50389;"        
+      ></a-box>
+
+      <!-------------------------------- items ------------------------------->
+
+      <a-entity
+        id="theflag"
+        gltf-model="#flag"
+        position="-1.05923 2.04653 -4.28902" 
+        material="src:#canadaflagPoster"
+        scale="0.5 0.5 0.5"
+        rotation="0 0 0"
+        shadow="cast:true"
+        vent-set__mouseenter="_target:#ring; color:#red; scale:1 1 1;"
+        event-set__mouseleave="_target:#ring; color:#blue; scale:1 1 1;"
+        event-set__click="_target: #posterFrame1; position: 0.03328 1.28171 -4.1293;"        
+      ></a-entity>
+      
+
+<a-entity
+        id="thecross"
+        gltf-model="#cross"
+        position="-2.84645 0.72159 -4.98363" 
+        material="src:#crossPoster"
+        scale="0.88884 1.03426 0.5"
+        rotation="0 16.720054377507683 0"
+        shadow="cast:true"
+        vent-set__mouseenter="_target:#ring; color:#red; scale:1 1 1;"
+        event-set__mouseleave="_target:#ring; color:#blue; scale:1 1 1;"
+        event-set__click="_target: #posterFrame2; position: -2.82231 1.915 -4.99441; "
+        
+      ></a-entity>
+
+
+
+<a-entity
+        id="thecannon"
+        gltf-model="#cannon"
+        position="-5.12028 0.72159 -3.88728"        
+        material="src:#cannonPoster"
+        scale="0.88884 1.03426 0.5"
+        rotation="0 -109.11981208266529 0"        shadow="cast:true"
+        vent-set__mouseenter="_target:#ring; color:#red; scale:1 1 1;"
+        event-set__mouseleave="_target:#ring; color:#blue; scale:1 1 1;"
+        event-set__click="_target: #posterFrame5;position:-5.78703 2.04015 -3.50389"
+        
+      ></a-entity>
+
+<a-entity
+        id="theguns"
+        gltf-model="#guns"
+        position="-5.42979 1.26591 1.07438" 
+        material="src:#gunsPoster"
+        scale="0.88884 1.03426 0.5"
+         rotation="0 -56.20945153351428 0"
+        shadow="cast:true"
+        vent-set__mouseenter="_target:#ring; color:#red; scale:1 1 1;"
+        event-set__mouseleave="_target:#ring; color:#blue; scale:1 1 1;"
+        event-set__click="_target: #posterFrame4;position:-5.27697 1.47352 1.96727; "
+        animation="property:position; to:-5.42979 1.47566 1.07438; dir:alternate; dur:2000; loop:true;"
+
+      ></a-entity>
+
+
+      <a-entity
+        id="thevimyridge"
+        gltf-model="#vimyridge"
+        position="3.69192 1.9017 -3.13799" 
+        material="src:#vimyridgePoster"
+        scale="0.88884 1.03426 0.5"
+        rotation="0 -41.81044918408156 0"
+        shadow="cast:true"
+        sound="src:#vimyridgeSound; autoplay:true;"
+        vent-set__mouseenter="_target:#ring; color:#red; scale:1 1 1;"
+        event-set__mouseleave="_target:#ring; color:#blue; scale:1 1 1;"
+        event-set__click="_target: #posterFrame3;position:5.33566 2.28908 -1.37505; "
+        
+      ></a-entity>
+
+
+      <!---------------------- light--------------------------------------------------- -->
+     <a-entity light="type: ambient; color: #bfbfbf; intensity: 1; castShadow: true"></a-entity>
+
+      <!---------------------add a camera------------------------------------------------->
+      <a-entity id="rig" movement-controls="constrainToNavMesh:true">
+        <a-entity camera position="0 0.75 0" look-controls>
+          <a-cursor
+            id="ring"
+            color="blue"
+            sound="on:click; src:#clickSound"
+          ></a-cursor>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
